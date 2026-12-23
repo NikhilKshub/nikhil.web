@@ -44,6 +44,7 @@ header{
 
 nav{
   display:flex;
+  flex-wrap:wrap;
   gap:24px;
   padding:0 24px 24px;
   justify-content:center;
@@ -90,6 +91,7 @@ iframe{
   aspect-ratio: 16/9;
   height:auto;
 }
+.project img {max-width:100%;}
 
 .project{
   padding-bottom:20px;
