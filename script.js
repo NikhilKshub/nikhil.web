@@ -30,7 +30,7 @@ for(const stop of stops){
     timeline.innerHTML += `
         <article class="timeline-row">
             <div class="did-box">
-                <p class="timeline-data">${stop.date}</p>
+                <p class="timeline-date">${stop.date}</p>
                 <h3>${stop.name}</h3>
                 <p>${stop.did}</p>
                 ${stop.photo ? `<img class="timeline-photo" src="${stop.photo}" alt="${stop.name}">` : ""}

@@ -3,6 +3,7 @@
   --ink:#212842 ;
   --accent:#ced0e2;
   --panel:#FFFBEA;
+  --mark: #b5562b;
 }
 *{box-sizing: border-box;}
 
@@ -191,4 +192,65 @@ nav a:hover{
   font-weight:700;
   font-size:18px;
   margin-bottom:12px;
+}
+
+/* journey */
+#journey:target {width:min(90vw,700px);}
+.timeline-headings{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  margin-bottom:15px;
+}
+
+.timeline-headings h3{
+  margin:0;
+  color:var(--mark);
+  font-size:15px;
+}
+
+#timeline{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+#timeline::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:2px;
+  background:var(--mark);
+  transform:translate(-50%);
+}
+
+.did-box, .got-box{
+  min-width:0;
+  border:3px solid var(--ink);
+  border-radius:6px;
+  padding:13px;
+  background:var(--panel);
+}
+
+.timeline-date{
+  margin: 0 0 8px;
+  color:var(--mark);
+  font-family:'JetBrains Mono', monospace;
+  font-size: 13px;
+}
+.did-box h3{margin:0 0 8px;}
+.did-box p:not(.timeline-date),
+.got-box p {
+  margin:0;
+  line-height:1.5;
+}
+
+.timeline-photo{
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin-top:12px;
 }
