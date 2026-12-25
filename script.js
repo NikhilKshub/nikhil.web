@@ -26,15 +26,19 @@ const stops = [
 const popup = document.getElementById("popup");
 const popupContent = document.getElementById("popup-content");
 const closeButton = document.getElementById("popup-close");
+const menu = document.getElementById("menu");
+const mapImage = document.querySelector(".map img");
+const journeyClose = document.querySelector("#journey .titlebar a");
 
 
 function showStop(stop){
+    menu.hidden = true;
     popupContent.innerHTML = `
         <h2>${stop.name}</h2>
         <p class="timeline-date">${stop.date}</p>
         <p>${stop.did}</p>
         <p>${stop.got}</p>
-        ${stop.photo ? `<img src="${stop.photo}" alt="${stop.name}">` : ""}
+        ${stop.photo ? `<img src="${stop.photo}" alt="${stop.name}">`: ""}
     `;
     popup.hidden = false;
 }
@@ -42,27 +46,23 @@ function showStop(stop){
 const levels = document.querySelectorAll(".level");
 
 for(const level of levels){
-    level.addEventListener("click",() => {
+    level.addEventListener("click", () => {
+        menu.hidden = true;
         const monthStops = stops.filter(stop => stop.date === level.dataset.date);
         if(monthStops.length === 1){
             showStop(monthStops[0]);
         }
-        else if(monthStops.length > 1){
-            popupContent.innerHTML = `
-                <h2>${level.dataset.date}</h2>
-                <p>Choose an event:</p>
-                <div class="stop-choices">
-                    ${monthStops.map(stop => `
-                        <button class="stop-choice" type="button" data-name="${stop.name}">
-                            ${stop.name}
-                        </button>
-                    `).join("")}
-                </div>
-            `;
-            popup.hidden = false;
-
-            const choices = popupContent.querySelectorAll("stop.choice");
-
+        else if (monthStops.length > 1){
+            menu.style.left = level.style.left;
+            menu.style.top = level.style.top;
+            menu.innerHTML = monthStops.map(stop => `
+                <button class="stop-choice"  type="button" data-name="${stop.name}">
+                    ${stop.name}
+                </button>       
+            `).join("");
+            menu.hidden = false;
+            const choices = menu.querySelectorAll(".stop-choice");
+            
             for(const choice of choices){
                 choice.addEventListener("click", () => {
                     const stop = monthStops.find(stop => stop.name === choice.dataset.name);
@@ -70,9 +70,24 @@ for(const level of levels){
                 });
             }
         }
+        else{
+            menu.style.left = level.style.left;
+            menu.style.top = level.style.top;
+            menu.textContent = "coming soon";
+            menu.hidden = false;
+        }
     });
 }
 
 closeButton.addEventListener("click",() => {
+    popup.hidden = true;
+});
+
+mapImage.addEventListener("click",() => {
+    menu.hidden = true;
+});
+
+journeyClose.addEventListener("click", () => {
+    menu.hidden = true;
     popup.hidden = true;
 });

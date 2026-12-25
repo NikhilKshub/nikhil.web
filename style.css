@@ -269,12 +269,6 @@ nav a:hover{
   margin-top:12px;
 }
 
-.stop-choices{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
 .stop-choice{
   padding:8px 14px;
   border:2px solid var(--ink);
@@ -283,4 +277,23 @@ nav a:hover{
   color:Var(--ink);
   font-family:'JetBrains Mono',monospace;
   cursor:pointer;
+}
+
+#menu{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  width:max-content;
+  padding:8px;
+  background:var(--panel);
+  border:2px solid var(--ink);
+  border-radius:6px;
+  transform:translate(-50%, calc(-100% - 45px));
+  z-index:5;
+}
+#menu[hidden]{display:none;}
+#menu .stop-choice{
+  width:100%;
+  white-space:nowrap;
 }
