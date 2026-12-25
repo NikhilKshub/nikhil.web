@@ -23,3 +23,56 @@ const stops = [
     }
 ];
 
+const popup = document.getElementById("popup");
+const popupContent = document.getElementById("popup-content");
+const closeButton = document.getElementById("popup-close");
+
+
+function showStop(stop){
+    popupContent.innerHTML = `
+        <h2>${stop.name}</h2>
+        <p class="timeline-date">${stop.date}</p>
+        <p>${stop.did}</p>
+        <p>${stop.got}</p>
+        ${stop.photo ? `<img src="${stop.photo}" alt="${stop.name}">` : ""}
+    `;
+    popup.hidden = false;
+}
+
+const levels = document.querySelectorAll(".level");
+
+for(const level of levels){
+    level.addEventListener("click",() => {
+        const monthStops = stops.filter(stop => stop.date === level.dataset.date);
+        if(monthStops.length === 1){
+            showStop(monthStops[0]);
+        }
+        else if(monthStops.length > 1){
+            popupContent.innerHTML = `
+                <h2>${level.dataset.date}</h2>
+                <p>Choose an event:</p>
+                <div class="stop-choices">
+                    ${monthStops.map(stop => `
+                        <button class="stop-choice" type="button" data-name="${stop.name}">
+                            ${stop.name}
+                        </button>
+                    `).join("")}
+                </div>
+            `;
+            popup.hidden = false;
+
+            const choices = popupContent.querySelectorAll("stop.choice");
+
+            for(const choice of choices){
+                choice.addEventListener("click", () => {
+                    const stop = monthStops.find(stop => stop.name === choice.dataset.name);
+                    showStop(stop);
+                });
+            }
+        }
+    });
+}
+
+closeButton.addEventListener("click",() => {
+    popup.hidden = true;
+});
